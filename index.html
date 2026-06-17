@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty LMS - College Edition</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="login-page" id="body-context">
+  
+  <!-- 1. LOGIN SCREEN -->
+  <div id="login-screen" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-header">
+        <img src="https://img.icons8.com/fluency/96/university.png" alt="Logo" class="auth-logo-img">
+        <h2>Faculty LMS</h2>
+        <p>College Management System</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Role</label>
+          <select id="login-role" required>
+            <option value="Faculty">Faculty Member</option>
+            <option value="HOD">Head of Department (HOD)</option>
+            <option value="Principal">Principal</option>
+            <option value="Admin">System Administrator</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Employee ID</label>
+          <input type="text" id="login-id" placeholder="e.g. FAC101" required value="FAC101">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" required value="password">
+        </div>
+        <button type="submit" class="btn-primary full-width">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. MAIN APP SHELL -->
+  <div class="app-shell" id="app-shell" style="display: none;">
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="https://img.icons8.com/fluency/48/university.png" alt="University Logo" style="width: 32px; height: 32px;">
+        <div>
+          <h1>College LMS</h1>
+          <p id="user-role-label">Faculty</p>
+        </div>
+        <button class="mobile-close" id="mobile-close"><i data-lucide="x"></i></button>
+      </div>
+      
+      <nav class="sidebar-nav" id="main-nav">
+        <a class="nav-link active" data-target="dashboard-view" href="#"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+        <a class="nav-link" data-target="request-view" href="#"><i data-lucide="plus-circle"></i> Apply for Leave</a>
+        <a class="nav-link" data-target="history-view" href="#"><i data-lucide="history"></i> My History</a>
+        
+        <div class="nav-group">
+          <div class="nav-label">Personal</div>
+          <a class="nav-link" data-target="profile-view" href="#"><i data-lucide="user"></i> My Profile</a>
+          <a class="nav-link" data-target="duty-requests-view" href="#">
+            <i data-lucide="briefcase"></i> Duty Requests
+            <span class="badge" id="nav-duty-badge" style="display:none; background:var(--warning);">0</span>
+          </a>
+          <a class="nav-link" data-target="notifications-view" href="#">
+            <i data-lucide="bell"></i> Notifications
+            <span class="badge" id="nav-notif-badge" style="display:none;">0</span>
+          </a>
+        </div>
+        
+        <!-- Role-Based Nav Items -->
+        <div id="hod-nav" class="nav-group" style="display: none;">
+          <div class="nav-label">Management Controls</div>
+          <a class="nav-link" data-target="approvals-view" href="#"><i data-lucide="check-square"></i> Pending Approvals</a>
+          <a class="nav-link" data-target="calendar-view" href="#"><i data-lucide="calendar"></i> Department Calendar</a>
+        </div>
+
+        <div id="admin-nav" class="nav-group" style="display: none;">
+          <div class="nav-label">Administration</div>
+          <a class="nav-link" data-target="employee-view" href="#"><i data-lucide="users"></i> Faculty Records</a>
+          <a class="nav-link" data-target="departments-view" href="#"><i data-lucide="network"></i> Departments</a>
+          <a class="nav-link" data-target="audit-view" href="#"><i data-lucide="shield-check"></i> Audit Logs</a>
+          <a class="nav-link" data-target="reports-view" href="#"><i data-lucide="bar-chart-3"></i> Reports</a>
+          <a class="nav-link" data-target="settings-view" href="#"><i data-lucide="settings"></i> System Policies</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logout-btn" class="btn-text danger"><i data-lucide="log-out"></i> Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-toggle" id="mobile-toggle"><i data-lucide="menu"></i></button>
+          <div>
+            <h2 id="view-title">Dashboard</h2>
+            <p id="view-subtitle">Welcome back.</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Dark Mode">
+            <i data-lucide="moon" id="theme-icon"></i>
+          </button>
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="global-search" placeholder="Search data..." />
+          </div>
+          <div class="profile-card">
+            <span class="avatar" id="nav-avatar">AD</span>
+            <div class="profile-info">
+              <strong id="nav-name">User Name</strong>
+              <small id="nav-dept">Department</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW: DASHBOARD -->
+      <section id="dashboard-view" class="tab-content active">
+        <div class="cards-grid">
+          <article class="stat-card">
+            <div class="stat-icon info"><i data-lucide="calendar-days"></i></div>
+            <div><h3>Casual Leave</h3><p id="cl-balance">0</p></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon warning"><i data-lucide="thermometer"></i></div>
+            <div><h3>Sick Leave</h3><p id="sl-balance">0</p></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon approved"><i data-lucide="award"></i></div>
+            <div><h3>Earned Leave</h3><p id="el-balance">0</p></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon total"><i data-lucide="clipboard-list"></i></div>
+            <div><h3>Total Applied</h3><p id="total-applied">0</p></div>
+          </article>
+        </div>
+
+        <div class="dashboard-widgets">
+          <section class="widget full-width">
+            <div class="widget-header">
+              <h3>Recent Activities</h3>
+              <button class="btn-text" onclick="document.querySelector('[data-target=\'history-view\']').click()">View All</button>
+            </div>
+            <div class="table-container mini">
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Type</th><th>Duration</th><th>Status</th></tr>
+                </thead>
+                <tbody id="dashboard-history"></tbody>
+              </table>
+            </div>
+          </section>
+          
+          <section class="widget">
+            <div class="widget-header"><h3>Upcoming Holidays</h3></div>
+            <ul class="holiday-list">
+              <li><div class="date-box"><span>15</span><small>Aug</small></div> <div class="hol-info"><strong>Independence Day</strong><small>National Holiday</small></div></li>
+              <li><div class="date-box"><span>02</span><small>Oct</small></div> <div class="hol-info"><strong>Gandhi Jayanti</strong><small>National Holiday</small></div></li>
+              <li><div class="date-box"><span>25</span><small>Dec</small></div> <div class="hol-info"><strong>Christmas</strong><small>Gazetted Holiday</small></div></li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <!-- VIEW: APPLY LEAVE -->
+      <section id="request-view" class="tab-content">
+        <div class="widget request-widget">
+          <h3>New Leave Application</h3>
+          <div id="conflict-alert" class="alert warning" style="display: none; margin-bottom:1.5rem;">
+            <i data-lucide="alert-triangle"></i>
+            <div><strong>Department Conflict!</strong> <p id="conflict-msg"></p></div>
+          </div>
+          <form id="leave-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Leave Type</label>
+                <select id="leave-type" required>
+                  <option value="Casual Leave">Casual Leave</option>
+                  <option value="Sick Leave">Sick Leave</option>
+                  <option value="Earned Leave">Earned Leave</option>
+                  <option value="Maternity Leave">Maternity Leave</option>
+                  <option value="Paternity Leave">Paternity Leave</option>
+                  <option value="On-Duty Leave">On-Duty Leave</option>
+                  <option value="Study Leave">Study Leave</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Duration Type</label>
+                <select id="duration-type" required>
+                  <option value="Full Day">Full Day</option>
+                  <option value="Half Day - Morning">Half Day - Morning</option>
+                  <option value="Half Day - Afternoon">Half Day - Afternoon</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Assign Substitute Faculty</label>
+                <div class="input-group" style="display: flex; gap: 0.5rem;">
+                  <select id="substitute-faculty" required>
+                    <option value="">Choose replacement...</option>
+                    <option value="OTHER">-- Add Custom Name --</option>
+                  </select>
+                </div>
+                <input type="text" id="custom-substitute-name" placeholder="Enter faculty name..." style="display:none; margin-top:0.5rem;">
+              </div>
+              <div class="form-group">
+                <label>Supporting Documents (Optional)</label>
+                <input type="file" id="leave-doc">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Start Date</label><input type="date" id="start-date" required></div>
+              <div class="form-group"><label>End Date</label><input type="date" id="end-date" required></div>
+            </div>
+            <div class="form-group">
+              <label>Reason / Remarks</label>
+              <textarea id="reason" rows="2" required placeholder="Detailed reason for leave..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary"><i data-lucide="send"></i> Submit for Approval</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW: PROFILE (NEW) -->
+      <section id="profile-view" class="tab-content">
+        <div class="profile-container">
+          <div class="widget profile-sidebar">
+            <div class="profile-avatar-large" id="profile-avatar-large">AD</div>
+            <h3 id="profile-name-large">User Name</h3>
+            <p id="profile-role-large" class="text-muted">Role</p>
+            <div class="profile-meta">
+              <div class="meta-item"><i data-lucide="hash"></i> <span id="profile-id-text">ID</span></div>
+              <div class="meta-item"><i data-lucide="briefcase"></i> <span id="profile-dept-text">Dept</span></div>
+            </div>
+          </div>
+          <div class="widget profile-details">
+            <h3>Update Profile Information</h3>
+            <form id="profile-form">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="prof-name" required>
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="prof-email" placeholder="faculty@college.edu">
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="prof-phone" placeholder="+1 234 567 8900">
+              </div>
+              <button type="submit" class="btn-primary" style="margin-top:1rem;">Save Changes</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: NOTIFICATIONS (NEW) -->
+      <section id="notifications-view" class="tab-content">
+        <div class="section-header">
+          <h3>Your Notifications</h3>
+          <button class="btn-outline" id="clear-notifications-btn"><i data-lucide="trash-2"></i> Clear All</button>
+        </div>
+        <div class="notifications-list" id="notifications-list">
+          <!-- Notifications will be injected here -->
+        </div>
+      </section>
+
+      <!-- VIEW: DUTY REQUESTS (NEW) -->
+      <section id="duty-requests-view" class="tab-content">
+        <div class="section-header">
+          <h3>Duty Replacement Requests</h3>
+          <p>Faculty members asking you to cover their duties.</p>
+        </div>
+        <div class="duty-requests-list" id="duty-requests-list">
+          <!-- Duty requests will be injected here -->
+        </div>
+      </section>
+
+      <!-- VIEW: APPROVALS (HOD/Principal/Admin) -->
+      <section id="approvals-view" class="tab-content">
+        <div class="section-header"><h3>Leave Approval Queue</h3></div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr><th>Faculty</th><th>Details</th><th>Substitute Status</th><th>Workflow Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="approvals-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: DYNAMIC CALENDAR (ENHANCED) -->
+      <section id="calendar-view" class="tab-content">
+        <div class="section-header">
+          <h3>Department Leave Calendar</h3>
+          <div class="calendar-controls">
+            <button class="btn-icon" id="cal-prev"><i data-lucide="chevron-left"></i></button>
+            <h4 id="cal-month-year">Month Year</h4>
+            <button class="btn-icon" id="cal-next"><i data-lucide="chevron-right"></i></button>
+          </div>
+        </div>
+        <div class="widget">
+          <div class="calendar-wrapper">
+            <div class="calendar-days-header">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="calendar-grid" id="calendar-grid">
+              <!-- Grid generated by JS -->
+            </div>
+          </div>
+          <div class="calendar-legend mt-4">
+            <span class="legend-item"><span class="dot on-leave"></span> Approved Leave</span>
+            <span class="legend-item"><span class="dot pending-leave"></span> Pending Leave</span>
+            <span class="legend-item"><span class="dot holiday"></span> Holiday</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: HISTORY -->
+      <section id="history-view" class="tab-content">
+        <div class="section-header">
+          <h3>Leave Record</h3>
+          <button class="btn-outline" id="export-csv"><i data-lucide="download"></i> Export CSV</button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Type</th><th>Duration</th><th>Substitute</th><th>HOD</th><th>Principal</th><th>Final Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="history-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: FACULTY DIRECTORY -->
+      <section id="employee-view" class="tab-content">
+        <div class="section-header"><h3>Faculty Directory</h3><button class="btn-primary" id="add-employee-btn"><i data-lucide="user-plus"></i> Add Faculty</button></div>
+        <div class="employee-grid" id="employee-list"></div>
+      </section>
+
+      <!-- VIEW: DEPARTMENTS (NEW) -->
+      <section id="departments-view" class="tab-content">
+        <div class="section-header">
+          <h3>Manage Departments</h3>
+          <button class="btn-primary" id="add-dept-btn"><i data-lucide="plus"></i> Add Department</button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr><th>Department Name</th><th>Head of Department (HOD)</th><th>Total Staff</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="departments-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+      
+      <!-- VIEW: AUDIT LOGS (NEW) -->
+      <section id="audit-view" class="tab-content">
+        <div class="section-header">
+          <h3>System Audit Trail</h3>
+          <button class="btn-outline" onclick="clearLogs()"><i data-lucide="trash-2"></i> Clear Logs</button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr><th>Timestamp</th><th>User</th><th>Action</th><th>Details</th></tr>
+            </thead>
+            <tbody id="audit-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: REPORTS -->
+      <section id="reports-view" class="tab-content">
+        <div class="section-header">
+          <h3>Analytics & Reports</h3>
+          <button class="btn-outline" id="export-report-btn"><i data-lucide="download"></i> Download Report</button>
+        </div>
+        <div class="reports-grid">
+          <div class="widget">
+            <h4>Leave Applications by Type</h4>
+            <div class="chart-mock" style="height: 200px; display:flex; align-items:flex-end; gap:10px; padding-top:20px;">
+              <div style="flex:1; background:var(--info); height:80%; border-radius:4px 4px 0 0;" title="Casual Leave"></div>
+              <div style="flex:1; background:var(--warning); height:40%; border-radius:4px 4px 0 0;" title="Sick Leave"></div>
+              <div style="flex:1; background:var(--success); height:60%; border-radius:4px 4px 0 0;" title="Earned Leave"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:0.8rem; color:var(--text-muted);">
+              <span>CL</span><span>SL</span><span>EL</span>
+            </div>
+          </div>
+          <div class="widget">
+            <h4>Staff Shortage Alerts</h4>
+            <p style="margin-top:1rem; color:var(--text-muted);">No critical shortages detected in the upcoming 7 days.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: SYSTEM POLICIES -->
+      <section id="settings-view" class="tab-content">
+        <div class="settings-container">
+          <div class="settings-card">
+            <h3>Leave Allocation Rules</h3>
+            <div class="form-group">
+              <label>Default Casual Leaves (per year)</label>
+              <input type="number" value="12">
+            </div>
+            <div class="form-group">
+              <label>Default Sick Leaves (per year)</label>
+              <input type="number" value="10">
+            </div>
+            <div class="form-group">
+              <label>Default Earned Leaves (per year)</label>
+              <input type="number" value="30">
+            </div>
+            <button class="btn-primary" style="margin-top:1rem;">Update Allocations</button>
+          </div>
+          <div class="settings-card">
+            <h3>Leave Policy Documentation</h3>
+            <div class="policy-doc">
+              <p><strong>1. Casual Leave (CL)</strong><br>Can be availed for a maximum of 3 days continuously. Requires 1 day prior notice.</p>
+              <p><strong>2. Sick Leave (SL)</strong><br>Medical certificate mandatory if taken for more than 2 consecutive days.</p>
+              <p><strong>3. Earned Leave (EL)</strong><br>Subject to approval by HOD and Principal. Requires 15 days prior notice.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+</body>
+</html>

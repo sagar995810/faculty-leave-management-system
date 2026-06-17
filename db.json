@@ -1,0 +1,338 @@
+{
+  "facultyMembers": [
+    {
+      "id": "FAC101",
+      "name": "Dr. Ramesh Kumar",
+      "dept": "Computer Science",
+      "role": "Faculty",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "ramesh@college.edu",
+      "phone": "9876543210"
+    },
+    {
+      "id": "FAC102",
+      "name": "Prof. Anitha Singh",
+      "dept": "Electronics",
+      "role": "HOD",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "anitha@college.edu",
+      "phone": "9876543211"
+    },
+    {
+      "id": "FAC103",
+      "name": "Dr. Vikram Seth",
+      "dept": "Mathematics",
+      "role": "Principal",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "vikram@college.edu",
+      "phone": "9876543212"
+    },
+    {
+      "id": "FAC104",
+      "name": "Admin User",
+      "dept": "Administration",
+      "role": "Admin",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "admin@college.edu",
+      "phone": "9876543213"
+    },
+    {
+      "id": "FAC105",
+      "name": "Dr. Sunita Sharma",
+      "dept": "Computer Science",
+      "role": "Faculty",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "sunita@college.edu",
+      "phone": "9876543214"
+    },
+    {
+      "id": "FAC106",
+      "name": "Prof. Manoj Verma",
+      "dept": "Computer Science",
+      "role": "Faculty",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "manoj@college.edu",
+      "phone": "9876543215"
+    },
+    {
+      "id": "FAC107",
+      "name": "Dr. Janaki Iyer",
+      "dept": "Electronics",
+      "role": "Faculty",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "janaki@college.edu",
+      "phone": "9876543216"
+    },
+    {
+      "id": "FAC108",
+      "name": "Dr. K. Reddy",
+      "dept": "Mathematics",
+      "role": "Faculty",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "reddy@college.edu",
+      "phone": "9876543217"
+    },
+    {
+      "id": "FAC109",
+      "name": "Ms. L. Dsouza",
+      "dept": "Administration",
+      "role": "Faculty",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "dsouza@college.edu",
+      "phone": "9876543218"
+    },
+    {
+      "id": "FAC110",
+      "name": "Dr. Amit Trivedi",
+      "dept": "Computer Science",
+      "role": "HOD",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "amit@college.edu",
+      "phone": "9876543219"
+    },
+    {
+      "id": "FAC111",
+      "name": "Prof. Sneha Rao",
+      "dept": "Physics",
+      "role": "HOD",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "sneha@college.edu",
+      "phone": "9876543220"
+    },
+    {
+      "id": "FAC112",
+      "name": "Mr. Rahul Gupta",
+      "dept": "Physics",
+      "role": "Faculty",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "rahul@college.edu",
+      "phone": "9876543221"
+    },
+    {
+      "id": "FAC113",
+      "name": "Dr. Priya Nair",
+      "dept": "Chemistry",
+      "role": "HOD",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "priya@college.edu",
+      "phone": "9876543222"
+    },
+    {
+      "id": "FAC114",
+      "name": "Prof. Suresh Babu",
+      "dept": "Chemistry",
+      "role": "Faculty",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "suresh@college.edu",
+      "phone": "9876543223"
+    },
+    {
+      "id": "FAC115",
+      "name": "Dr. Arjun Singh",
+      "dept": "Mechanical",
+      "role": "HOD",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "arjun@college.edu",
+      "phone": "9876543224"
+    },
+    {
+      "id": "FAC116",
+      "name": "Prof. Lakshmi P.",
+      "dept": "Mechanical",
+      "role": "Faculty",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "lakshmi@college.edu",
+      "phone": "9876543225"
+    },
+    {
+      "id": "FAC117",
+      "name": "Dr. Vikas Khanna",
+      "dept": "Civil",
+      "role": "HOD",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "vikas@college.edu",
+      "phone": "9876543226"
+    },
+    {
+      "id": "FAC118",
+      "name": "Prof. Savita Patil",
+      "dept": "Civil",
+      "role": "Faculty",
+      "cl": 12,
+      "sl": 10,
+      "el": 30,
+      "email": "savita@college.edu",
+      "phone": "9876543227"
+    }
+  ],
+  "departments": [
+    {
+      "id": "D1",
+      "name": "Computer Science",
+      "hod": "Dr. Amit Trivedi"
+    },
+    {
+      "id": "D2",
+      "name": "Electronics",
+      "hod": "Prof. Anitha Singh"
+    },
+    {
+      "id": "D3",
+      "name": "Mathematics",
+      "hod": "Dr. Vikram Seth"
+    },
+    {
+      "id": "D4",
+      "name": "Physics",
+      "hod": "Prof. Sneha Rao"
+    },
+    {
+      "id": "D5",
+      "name": "Chemistry",
+      "hod": "Dr. Priya Nair"
+    },
+    {
+      "id": "D6",
+      "name": "Mechanical",
+      "hod": "Dr. Arjun Singh"
+    },
+    {
+      "id": "D7",
+      "name": "Civil",
+      "hod": "Dr. Vikas Khanna"
+    },
+    {
+      "id": "D8",
+      "name": "Administration",
+      "hod": "Admin User"
+    }
+  ],
+  "leaveRequests": [],
+  "notifications": [],
+  "auditLogs": [
+    {
+      "timestamp": "21/05/2026, 08:39:04",
+      "user": "Dr. Ramesh Kumar",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "21/05/2026, 10:03:29",
+      "user": "Dr. Ramesh Kumar",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "21/05/2026, 10:04:06",
+      "user": "Dr. Ramesh Kumar",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "21/05/2026, 10:04:34",
+      "user": "Prof. Sneha Rao",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "21/05/2026, 12:48:47",
+      "user": "Dr. Ramesh Kumar",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "26/05/2026, 00:45:34",
+      "user": "Dr. Ramesh Kumar",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "26/05/2026, 00:45:49",
+      "user": "Dr. Priya Nair",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "26/05/2026, 00:49:07",
+      "user": "Admin User",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "26/05/2026, 07:37:53",
+      "user": "Admin User",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "10/06/2026, 08:33:07",
+      "user": "Dr. Ramesh Kumar",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "10/06/2026, 08:37:54",
+      "user": "Prof. Anitha Singh",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "10/06/2026, 11:06:02",
+      "user": "Admin User",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "11/06/2026, 14:51:02",
+      "user": "Dr. Ramesh Kumar",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "11/06/2026, 14:51:18",
+      "user": "Dr. Ramesh Kumar",
+      "action": "Login",
+      "details": "User successfully logged in"
+    },
+    {
+      "timestamp": "11/06/2026, 15:34:31",
+      "user": "Prof. Anitha Singh",
+      "action": "Login",
+      "details": "User successfully logged in"
+    }
+  ]
+}
